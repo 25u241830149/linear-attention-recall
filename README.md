@@ -25,11 +25,10 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 # macOS / Linux 改用 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest discover -v
-python train.py --smoke --device cpu
+python check.py
 ```
 
-若本机已安装兼容的 PyTorch，可直接执行最后两行。快速检查只训练两步，用于确认流程能运行。完整复现使用以下命令，默认有 CUDA 时使用 CUDA，亦可加 `--device cpu`。
+若本机已安装兼容的 PyTorch，可直接执行 `python check.py`。它会运行全部单元测试和两步 CPU 训练，并核对输出表，不覆盖已有实验。GitHub Actions 工作流为手动触发。完整复现使用以下命令，默认有 CUDA 时使用 CUDA，亦可加 `--device cpu`。
 
 ```bash
 python train.py --steps 500 --seeds 42 --save --output runs/baseline.csv

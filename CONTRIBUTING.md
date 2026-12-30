@@ -18,8 +18,7 @@ git clone https://github.com/25u241830149/linear-attention-recall.git
 cd linear-attention-recall
 git switch feat/chunked
 python -m pip install -r requirements.txt
-python -m unittest discover -v
-python train.py --smoke --device cpu
+python check.py
 ```
 
 使用 Fork 时将 clone 地址换成本人的仓库地址。若仅复制了 main，用 `git switch -c feat/chunked` 新建本地分支。完成首个可运行版本后，只提交自己的文件。

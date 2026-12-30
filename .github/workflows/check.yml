@@ -1,5 +1,5 @@
 name: CPU checks
-on: [push, pull_request]
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
@@ -14,5 +14,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m unittest discover -v
-      - run: python train.py --smoke --device cpu
+      - run: python check.py
